@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<title>Stomatološka ordinacija Ajdanovac — stomatolog Novi Beograd</title>
+<meta name="description" content="Stomatološka ordinacija Ajdanovac, Jurija Gagarina 62, Novi Beograd. Više od 20 godina iskustva. Dr Verica Jevtić, specijalista parodontologije i oralne medicine. Prvi pregled i konsultacije besplatni.">
+<meta name="keywords" content="stomatolog Novi Beograd, stomatološka ordinacija Novi Beograd, stomatolog Beograd, implantologija Novi Beograd, oralna hirurgija Novi Beograd, estetska stomatologija Novi Beograd">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="">
+<link href="https://fonts.googleapis.com/css2?family=Newsreader:ital,opsz,wght@0,6..72,300;0,6..72,400;1,6..72,300&amp;family=Manrope:wght@300;400;500;600&amp;display=swap" rel="stylesheet">
+<style>
+  html { scroll-behavior: smooth; -webkit-font-smoothing: antialiased; }
+  body { margin: 0; background: #F7F4EE; color: #1B1917; font-family: Manrope, Helvetica, sans-serif; overflow-x: hidden; }
+  * { box-sizing: border-box; }
+  a { color: #24463A; text-decoration: none; }
+  a:hover { color: #1B1917; }
+  ::selection { background: #24463A; color: #F7F4EE; }
+  input, select, textarea, button { font-family: Manrope, Helvetica, sans-serif; }
+  @keyframes ajFade { from { opacity: 0 } to { opacity: 1 } }
+  @keyframes ajMarquee { from { transform: translate3d(0,0,0) } to { transform: translate3d(-50%,0,0) } }
+</style>
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Dentist","name":"Stomatološka ordinacija Ajdanovac","address":{"@type":"PostalAddress","streetAddress":"Jurija Gagarina 62","addressLocality":"Novi Beograd","postalCode":"11070","addressCountry":"RS"},"telephone":"+381641768609","email":"stom.ord.ajdanovac@gmail.com","openingHours":"Mo-Fr 12:00-20:00","founder":{"@type":"Person","name":"Dr Verica Jevtić","jobTitle":"Specijalista parodontologije i oralne medicine"}}
+</script>
+</helmet>
+
+<template id="__bundler_thumbnail"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" fill="#24463A"/><text x="100" y="132" font-family="Georgia, serif" font-size="96" fill="#F7F4EE" text-anchor="middle">A</text></svg></template>
+
+<div style="max-width: 100%; position: relative;">
+
+<header style="{{ headerStyle }}">
+  <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); height: 100%; display: flex; align-items: center; justify-content: space-between; gap: 24px;">
+    <a href="#pocetna" style="display: flex; flex-direction: column; gap: 2px; text-decoration: none;">
+      <span style="font-family: Newsreader, Georgia, serif; font-size: clamp(17px, 2vw, 21px); letter-spacing: 0.02em; color: inherit;">Ajdanovac</span>
+      <span style="font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; opacity: 0.6;">Stomatološka ordinacija</span>
+    </a>
+
+    <nav aria-label="Glavna navigacija" style="{{ navStyle }}">
+      <a href="#o-nama" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: inherit; padding: 6px 0; border-bottom: 1px solid transparent;" style-hover="border-bottom: 1px solid currentColor;">O nama</a>
+      <a href="#usluge" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: inherit; padding: 6px 0; border-bottom: 1px solid transparent;" style-hover="border-bottom: 1px solid currentColor;">Usluge</a>
+      <a href="#tim" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: inherit; padding: 6px 0; border-bottom: 1px solid transparent;" style-hover="border-bottom: 1px solid currentColor;">Tim</a>
+      <a href="#prostor" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: inherit; padding: 6px 0; border-bottom: 1px solid transparent;" style-hover="border-bottom: 1px solid currentColor;">Prostor</a>
+      <a href="#iskustva" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: inherit; padding: 6px 0; border-bottom: 1px solid transparent;" style-hover="border-bottom: 1px solid currentColor;">Iskustva</a>
+      <a href="#kontakt" style="font-size: 13px; letter-spacing: 0.08em; text-transform: uppercase; color: inherit; padding: 6px 0; border-bottom: 1px solid transparent;" style-hover="border-bottom: 1px solid currentColor;">Kontakt</a>
+    </nav>
+
+    <div style="display: flex; align-items: center; gap: 14px;">
+      <a href="tel:+381641768609" style="font-size: 13px; letter-spacing: 0.04em; color: inherit; opacity: 0.75; display: {{ phoneDisplay }};" style-hover="opacity: 1;">064 1768609</a>
+      <button type="button" onClick="{{ openBooking }}" style="border: 1px solid #24463A; background: #24463A; color: #F7F4EE; padding: 13px 22px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 240ms ease, color 240ms ease;" style-hover="background: transparent; color: {{ ctaHoverColor }};">Zakaži pregled</button>
+      <button type="button" aria-label="Meni" onClick="{{ toggleMenu }}" style="display: {{ burgerDisplay }}; flex-direction: column; gap: 5px; background: none; border: none; padding: 8px 2px; cursor: pointer;">
+        <span style="display: block; width: 22px; height: 1px; background: currentColor;"></span>
+        <span style="display: block; width: 22px; height: 1px; background: currentColor;"></span>
+      </button>
+    </div>
+  </div>
+</header>
+
+<div style="{{ mobileMenuStyle }}">
+  <div style="display: flex; justify-content: flex-end; padding: 22px clamp(20px, 5vw, 40px);">
+    <button type="button" aria-label="Zatvori meni" onClick="{{ toggleMenu }}" style="background: none; border: none; color: #F7F4EE; font-size: 26px; line-height: 1; cursor: pointer;">×</button>
+  </div>
+  <nav style="display: flex; flex-direction: column; gap: 4px; padding: 12px clamp(20px, 5vw, 40px) 40px;">
+    <a href="#o-nama" onClick="{{ closeMenu }}" style="font-family: Newsreader, Georgia, serif; font-size: 34px; color: #F7F4EE; padding: 10px 0; border-bottom: 1px solid rgba(247,244,238,0.14);">O nama</a>
+    <a href="#usluge" onClick="{{ closeMenu }}" style="font-family: Newsreader, Georgia, serif; font-size: 34px; color: #F7F4EE; padding: 10px 0; border-bottom: 1px solid rgba(247,244,238,0.14);">Usluge</a>
+    <a href="#tim" onClick="{{ closeMenu }}" style="font-family: Newsreader, Georgia, serif; font-size: 34px; color: #F7F4EE; padding: 10px 0; border-bottom: 1px solid rgba(247,244,238,0.14);">Tim</a>
+    <a href="#prostor" onClick="{{ closeMenu }}" style="font-family: Newsreader, Georgia, serif; font-size: 34px; color: #F7F4EE; padding: 10px 0; border-bottom: 1px solid rgba(247,244,238,0.14);">Prostor</a>
+    <a href="#iskustva" onClick="{{ closeMenu }}" style="font-family: Newsreader, Georgia, serif; font-size: 34px; color: #F7F4EE; padding: 10px 0; border-bottom: 1px solid rgba(247,244,238,0.14);">Iskustva</a>
+    <a href="#kontakt" onClick="{{ closeMenu }}" style="font-family: Newsreader, Georgia, serif; font-size: 34px; color: #F7F4EE; padding: 10px 0;">Kontakt</a>
+    <div style="display: flex; flex-direction: column; gap: 12px; margin-top: 28px;">
+      <button type="button" onClick="{{ openBookingFromMenu }}" style="background: #F7F4EE; color: #1B1917; border: none; padding: 18px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer;">Zakaži pregled</button>
+      <a href="tel:+381641768609" style="text-align: center; border: 1px solid rgba(247,244,238,0.4); color: #F7F4EE; padding: 18px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase;">Pozovi 064 1768609</a>
+    </div>
+  </nav>
+</div>
+
+<main id="pocetna">
+
+  <section aria-label="Uvod" style="position: relative; min-height: min(94vh, 940px); display: grid; grid-template-columns: repeat(auto-fit, minmax(340px, 1fr)); align-items: end; gap: clamp(32px, 5vw, 72px); padding: clamp(88px, 14vh, 190px) clamp(20px, 4vw, 56px) clamp(28px, min(7vw, 8vh), 90px); max-width: 1440px; margin: 0 auto;">
+    <div style="max-width: 640px;">
+      <div data-reveal="" style="display: flex; align-items: center; gap: 12px; margin-bottom: clamp(24px, 4vh, 40px);">
+        <span style="width: 42px; height: 1px; background: #24463A; display: block;"></span>
+        <span style="font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #24463A;">Novi Beograd · od 2004.</span>
+      </div>
+      <h1 data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(42px, 6.4vw, 92px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 clamp(22px, 3vh, 34px); text-wrap: pretty;">Dve decenije<br>pažljivog rada<br>na <em style="font-style: italic; color: #24463A;">osmesima</em>.</h1>
+      <p data-reveal="" style="font-size: clamp(15px, 1.35vw, 18px); line-height: 1.75; color: rgba(27,25,23,0.72); max-width: 46ch; margin: 0 0 clamp(30px, 4vh, 44px);">Ordinacija sa više od 20 godina iskustva, posvećena očuvanju oralnog zdravlja i stvaranju zdravog, prirodnog i sigurnog osmeha.</p>
+      <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+        <button type="button" onClick="{{ openBooking }}" style="background: #24463A; color: #F7F4EE; border: 1px solid #24463A; padding: 19px 34px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 260ms ease, color 260ms ease;" style-hover="background: transparent; color: #24463A;">Zakaži pregled</button>
+        <a href="#usluge" style="padding: 19px 30px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #1B1917; border: 1px solid rgba(27,25,23,0.22); border-radius: 2px; transition: border-color 260ms ease;" style-hover="border-color: #1B1917;">Pogledaj usluge</a>
+      </div>
+      <div data-reveal="" style="display: flex; flex-wrap: wrap; gap: clamp(24px, 4vw, 48px); margin-top: clamp(40px, 6vh, 64px); padding-top: 28px; border-top: 1px solid rgba(27,25,23,0.12);">
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-family: Newsreader, Georgia, serif; font-size: 30px; line-height: 1;">20+</span>
+          <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(27,25,23,0.55);">godina iskustva</span>
+        </div>
+        <div style="display: flex; flex-direction: column; gap: 6px;">
+          <span style="font-family: Newsreader, Georgia, serif; font-size: 30px; line-height: 1;">Besplatan</span>
+          <span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(27,25,23,0.55);">prvi pregled i konsultacije</span>
+        </div>
+      </div>
+    </div>
+
+    <div data-reveal="" style="position: relative;">
+      <div role="img" aria-label="Enterijer stomatološke ordinacije Ajdanovac u Novom Beogradu" style="aspect-ratio: 4 / 5; width: 100%; background-color: #E9E3D8; background-image: url('assets/hero-ordinacija.jpg'); background-size: cover; background-position: 50% 45%; overflow: hidden;"></div>
+      <div role="img" aria-label="Detalj — stomatološka nega u ordinaciji Ajdanovac" style="position: absolute; left: clamp(-28px, -3vw, -12px); bottom: clamp(-30px, -4vh, -18px); width: clamp(130px, 18vw, 200px); aspect-ratio: 1 / 1; background-color: #DCD3C4; background-image: url('assets/hero-detalj.jpg'); background-size: cover; background-position: 50% 40%; border: 8px solid #F7F4EE;"></div>
+    </div>
+  </section>
+
+  <section id="o-nama" aria-labelledby="o-nama-h" style="padding: clamp(30px, min(9vw, 12vh), 150px) clamp(20px, 4vw, 56px); max-width: 1440px; margin: 0 auto;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(36px, 6vw, 96px); align-items: start;">
+      <div>
+        <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #24463A; margin-bottom: 26px;">01 — O ordinaciji</span>
+        <h2 id="o-nama-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.12; letter-spacing: -0.015em; margin: 0 0 26px; text-wrap: pretty;">Sve na jednom mestu, kod ljudi koji vas poznaju.</h2>
+        <p data-reveal="" style="font-size: clamp(15px, 1.2vw, 17px); line-height: 1.8; color: rgba(27,25,23,0.72); margin: 0 0 20px; max-width: 52ch;">Ordinacija sa dvadesetogodišnjom tradicijom u kojoj se rešavaju svi problemi vezani za oralno zdravlje — od preventive i redovnih kontrola do hirurgije, protetike i implantologije.</p>
+        <p data-reveal="" style="font-size: clamp(15px, 1.2vw, 17px); line-height: 1.8; color: rgba(27,25,23,0.72); margin: 0; max-width: 52ch;">Cilj nam je da sačuvamo vaše oralno zdravlje i vratimo <em style="font-family: Newsreader, Georgia, serif; font-style: italic; font-size: calc(1.25em + 2px); font-weight: 500; color: #24463A;">osmeh</em>. Terapijsko rešenje uvek dogovaramo sa vama, po razumnim cenama i bez nepotrebnih intervencija.</p>
+      </div>
+      <div data-reveal="" style="display: grid; gap: 20px;">
+        <div role="img" aria-label="Dr Verica Jevtić sa pacijentkinjom u ordinaciji Ajdanovac" style="aspect-ratio: 4 / 4; width: 84%; justify-self: center; background-color: #E9E3D8; background-image: url('assets/doktorka-i-pacijent.jpg'); background-size: cover; background-position: 50% 22%;"></div>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="zasto-h" style="background: #1B1917; color: #F7F4EE;">
+    <div style="max-width: 1440px; margin: 0 auto; padding: clamp(30px, min(9vw, 12vh), 150px) clamp(20px, 4vw, 56px);">
+      <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(247,244,238,0.55); margin-bottom: 26px;">02 — Zašto Ajdanovac</span>
+      <h2 id="zasto-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(30px, 4vw, 58px); line-height: 1.1; letter-spacing: -0.015em; margin: 0 0 clamp(48px, 8vh, 88px); max-width: 22ch;">Sedam razloga zbog kojih se pacijenti vraćaju.</h2>
+
+      <div style="display: grid; gap: 0;">
+        <sc-for list="{{ reasons }}" as="r" hint-placeholder-count="4">
+          <div data-reveal="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: clamp(16px, 4vw, 64px); align-items: baseline; padding: clamp(26px, 4vh, 40px) 0; border-top: 1px solid rgba(247,244,238,0.16);">
+            <div style="display: flex; align-items: baseline; gap: 16px;">
+              <span style="font-family: ui-monospace, Menlo, monospace; font-size: 12px; color: rgba(247,244,238,0.4);">{{ r.num }}</span>
+              <h3 style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(23px, 2.4vw, 34px); line-height: 1.16; margin: 0;">{{ r.title }}</h3>
+            </div>
+            <p style="font-size: 15px; line-height: 1.8; color: rgba(247,244,238,0.66); margin: 0; max-width: 46ch;">{{ r.body }}</p>
+          </div>
+        </sc-for>
+      </div>
+
+      <div data-reveal="" style="display: grid; grid-template-columns: repeat(auto-fit, minmax(180px, 1fr)); gap: 1px; margin-top: clamp(48px, 8vh, 80px); background: rgba(247,244,238,0.16);">
+        <div style="background: #1B1917; padding: 30px 24px;"><span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 28px; margin-bottom: 8px;">20+</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,238,0.5);">godina iskustva</span></div>
+        <div style="background: #1B1917; padding: 30px 24px;"><span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 28px; margin-bottom: 8px;">11</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,238,0.5);">oblasti stomatologije</span></div>
+        <div style="background: #1B1917; padding: 30px 24px;"><span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 28px; margin-bottom: 8px;">0 din</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,238,0.5);">prvi pregled i konsultacije</span></div>
+        <div style="background: #1B1917; padding: 30px 24px;"><span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 28px; margin-bottom: 8px;">24/7</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(247,244,238,0.5);">urgentna stanja po pozivu</span></div>
+      </div>
+    </div>
+  </section>
+
+  <section id="usluge" aria-labelledby="usluge-h" style="padding: clamp(30px, min(9vw, 12vh), 150px) clamp(20px, 4vw, 56px); max-width: 1440px; margin: 0 auto;">
+    <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(40px, 6vh, 72px);">
+      <div>
+        <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #24463A; margin-bottom: 26px;">03 — Usluge</span>
+        <h2 id="usluge-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(30px, 4vw, 58px); line-height: 1.1; letter-spacing: -0.015em; margin: 0; white-space: {{ nowrap }};">Kompletna stomatološka nega.</h2>
+      </div>
+    </div>
+
+    <div style="display: grid; grid-template-columns: {{ servicesGrid }}; gap: clamp(28px, 4vw, 72px); align-items: start;">
+      <div>
+        <sc-for list="{{ services }}" as="s" hint-placeholder-count="11">
+          <div onMouseEnter="{{ s.onEnter }}" onClick="{{ s.onClick }}" style="{{ s.rowStyle }}">
+            <div style="display: flex; align-items: baseline; gap: 16px;">
+              <span style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: rgba(27,25,23,0.35); min-width: 22px;">{{ s.num }}</span>
+              <h3 style="{{ s.titleStyle }}">{{ s.name }}</h3>
+              <span style="{{ s.tagStyle }}">{{ s.tag }}</span>
+            </div>
+            <div style="{{ s.bodyStyle }}">{{ s.desc }}</div>
+          </div>
+        </sc-for>
+        <div style="display: flex; flex-wrap: wrap; gap: 14px; margin-top: 36px;">
+          <button type="button" onClick="{{ openBooking }}" style="background: #24463A; color: #F7F4EE; border: 1px solid #24463A; padding: 18px 32px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 260ms ease, color 260ms ease;" style-hover="background: transparent; color: #24463A;">Zakaži pregled</button>
+          <a href="tel:+381641768609" style="padding: 18px 30px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #1B1917; border: 1px solid rgba(27,25,23,0.22); border-radius: 2px;" style-hover="border-color: #1B1917;">Pitaj telefonom</a>
+        </div>
+      </div>
+
+      <aside aria-hidden="true" style="{{ servicePanelStyle }}">
+        <sc-if value="{{ hasActivePhoto }}" hint-placeholder-val="{{ false }}">
+          <div role="img" aria-label="{{ activeServicePhotoAlt }}" style="{{ activePhotoStyle }}"></div>
+        </sc-if>
+        <sc-if value="{{ noActivePhoto }}" hint-placeholder-val="{{ true }}">
+          <div style="aspect-ratio: 3 / 4; background-color: #E9E3D8; background-image: repeating-linear-gradient(135deg, rgba(27,25,23,0.05) 0 1px, transparent 1px 9px); display: flex; align-items: flex-end; padding: 16px; transition: opacity 300ms ease;">
+            <span style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: rgba(27,25,23,0.55); background: rgba(247,244,238,0.85); padding: 6px 9px;">FOTO — {{ activeServiceName }}</span>
+          </div>
+        </sc-if>
+        <p style="font-size: 14px; line-height: 1.8; color: rgba(27,25,23,0.7); margin: 20px 0 0;">{{ activeServiceDesc }}</p>
+      </aside>
+    </div>
+  </section>
+
+  <section aria-labelledby="ba-h" style="background: #EFEAE1;">
+    <div style="max-width: 1440px; margin: 0 auto; padding: clamp(30px, min(9vw, 12vh), 140px) clamp(20px, 4vw, 56px); display: grid; grid-template-columns: repeat(auto-fit, minmax(320px, 1fr)); gap: clamp(32px, 5vw, 80px); align-items: center;">
+      <div>
+        <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #24463A; margin-bottom: 26px;">04 — Rezultati</span>
+        <h2 id="ba-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.12; margin: 0 0 22px; max-width: 20ch;">Pre i posle.</h2>
+        <p data-reveal="" style="font-size: 15px; line-height: 1.8; color: rgba(27,25,23,0.7); margin: 0 0 26px; max-width: 44ch;">Prevucite liniju da uporedite stanje pre terapije i nakon nje. Rezultat zavisi od početnog stanja i dogovorenog plana lečenja.</p>
+        <span data-reveal="" style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: rgba(27,25,23,0.5);">Prevlačenjem levo/desno</span>
+      </div>
+      <div data-reveal="" onPointerDown="{{ baDown }}" onPointerMove="{{ baMove }}" onPointerUp="{{ baUp }}" style="position: relative; aspect-ratio: 22 / 10; width: 100%; overflow: hidden; cursor: ew-resize; touch-action: none; user-select: none; background: #DCD3C4;">
+        <div role="img" aria-label="Stanje zuba nakon terapije" style="position: absolute; inset: 0; background-color: #DCD3C4; background-image: url('assets/posle-1.jpg'); background-size: cover; background-position: 50% 50%; display: flex; align-items: flex-end; justify-content: flex-end; padding: 16px;">
+          <span style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; color: #1B1917; background: rgba(247,244,238,0.9); padding: 6px 9px;">POSLE</span>
+        </div>
+        <div style="{{ baClipStyle }}">
+          <div role="img" aria-label="Stanje zuba pre terapije" style="position: absolute; inset: 0; background-color: #C9BFB0; background-image: url('assets/pre-1.jpg'); background-size: 112% auto; background-position: 50% 18%; display: flex; align-items: flex-end; padding: 16px;">
+            <span style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; letter-spacing: 0.1em; color: #1B1917; background: rgba(247,244,238,0.9); padding: 6px 9px;">PRE</span>
+          </div>
+        </div>
+        <div style="{{ baHandleStyle }}">
+          <span style="width: 42px; height: 42px; border-radius: 50%; background: #F7F4EE; color: #1B1917; display: flex; align-items: center; justify-content: center; font-size: 13px; letter-spacing: 0.1em; box-shadow: 0 6px 24px rgba(27,25,23,0.22);">‹ ›</span>
+        </div>
+      </div>
+    </div>
+
+    <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px) clamp(30px, min(9vw, 12vh), 140px); display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(20px, 3vw, 36px);">
+      <sc-for list="{{ extraSliders }}" as="sl" hint-placeholder-count="3">
+        <div data-reveal style="display: grid; gap: 12px;">
+          <div onPointerDown="{{ sl.down }}" onPointerMove="{{ sl.move }}" onPointerUp="{{ sl.up }}" style="position: relative; aspect-ratio: 22 / 10; width: 100%; overflow: hidden; cursor: ew-resize; touch-action: none; user-select: none; background: #DCD3C4;">
+            <div style="{{ sl.afterStyle }}">
+              <span style="font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: rgba(27,25,23,0.65); background: rgba(247,244,238,0.88); padding: 5px 8px;">{{ sl.afterLabel }}</span>
+            </div>
+            <div style="{{ sl.clipStyle }}">
+              <div style="{{ sl.beforeStyle }}">
+                <span style="font-family: ui-monospace, Menlo, monospace; font-size: 10px; color: rgba(27,25,23,0.65); background: rgba(247,244,238,0.88); padding: 5px 8px;">{{ sl.beforeLabel }}</span>
+              </div>
+            </div>
+            <div style="{{ sl.handleStyle }}">
+              <span style="width: 34px; height: 34px; border-radius: 50%; background: #F7F4EE; color: #1B1917; display: flex; align-items: center; justify-content: center; font-size: 12px; box-shadow: 0 6px 20px rgba(27,25,23,0.2);">‹ ›</span>
+            </div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </section>
+
+  <section id="tim" aria-labelledby="tim-h" style="max-width: 1440px; margin: 0 auto; padding: clamp(30px, min(9vw, 12vh), 150px) clamp(20px, 4vw, 56px);">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(32px, 5vw, 80px); align-items: end;">
+      <div data-reveal="" role="img" aria-label="Dr Verica Jevtić, specijalista parodontologije i oralne medicine, Stomatološka ordinacija Ajdanovac" style="aspect-ratio: 4 / 5; background-color: #E9E3D8; background-image: url('assets/dr-verica-jevtic.jpg'); background-size: cover; background-position: 50% 22%;"></div>
+      <div>
+        <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #24463A; margin-bottom: 26px;">05 — Tim</span>
+        <h2 id="tim-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(38px, 5.4vw, 78px); line-height: 1.02; letter-spacing: -0.02em; margin: 0 0 18px;">Dr Verica<br><em style="font-style: italic; color: #24463A;">Jevtić</em></h2>
+        <p data-reveal="" style="font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.55); margin: 0 0 28px;">Specijalista parodontologije i oralne medicine</p>
+        <p data-reveal="" style="font-size: clamp(15px, 1.2vw, 17px); line-height: 1.8; color: rgba(27,25,23,0.72); margin: 0 0 30px; max-width: 44ch;">Ordinaciju vodi dr Verica Jevtić, sa preko 20 godina iskustva. Svaki pregled počinje razgovorom i objašnjenjem stanja, a terapija se planira zajedno sa pacijentom.</p>
+        <div data-reveal="" style="display: flex; gap: 36px; flex-wrap: wrap; border-top: 1px solid rgba(27,25,23,0.12); padding-top: 24px;">
+          <div><span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 26px;">20+</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(27,25,23,0.55);">godina prakse</span></div>
+          <div><span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 26px;">Parodontologija</span><span style="font-size: 11px; letter-spacing: 0.14em; text-transform: uppercase; color: rgba(27,25,23,0.55);">oblast specijalizacije</span></div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <section id="prostor" aria-labelledby="prostor-h" style="background: #1B1917; color: #F7F4EE;">
+    <div style="max-width: 1440px; margin: 0 auto; padding: clamp(30px, min(9vw, 12vh), 150px) clamp(20px, 4vw, 56px);">
+      <div style="display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 24px; margin-bottom: clamp(36px, 6vh, 64px);">
+        <div>
+          <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: rgba(247,244,238,0.55); margin-bottom: 26px;">06 — Prostor</span>
+          <h2 id="prostor-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(30px, 4vw, 58px); font-size: clamp(24px, 3.6vw, 58px); line-height: 1.1; margin: 0; white-space: {{ nowrap }};">Prostor u kojem se lako sedne u stolicu.</h2>
+        </div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: clamp(16px, 2vw, 28px);">
+        <div data-reveal="" style="min-width: 0; overflow: hidden;">
+          <div role="img" aria-label="Recepcija stomatološke ordinacije Ajdanovac u Novom Beogradu" style="aspect-ratio: 4 / 5; background-color: #2A2724; background-image: url('assets/recepcija.jpg'); background-size: cover; background-position: 50% 40%; transition: transform 700ms cubic-bezier(0.2,0.7,0.2,1);" style-hover="transform: scale(1.03);"></div>
+        </div>
+        <div data-reveal="" role="img" aria-label="Ordinacijska sala u stomatološkoj ordinaciji Ajdanovac" style="grid-column: span 2; min-width: 0; overflow: hidden; background-color: #2A2724; background-image: url('assets/ordinacija-1.jpg'); background-size: cover; background-position: 50% 100%;"></div>
+      </div>
+
+      <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); gap: clamp(16px, 2vw, 28px); margin-top: clamp(16px, 2vw, 28px);">
+        <div data-reveal="" style="overflow: hidden;">
+          <div role="img" aria-label="Druga ordinacijska sala u ordinaciji Ajdanovac" style="aspect-ratio: 4 / 5; background-color: #2A2724; background-image: url('assets/ordinacija-2.jpg'); background-size: cover; background-position: 50% 50%; transition: transform 700ms cubic-bezier(0.2,0.7,0.2,1);" style-hover="transform: scale(1.03);"></div>
+        </div>
+        <div data-reveal="" style="overflow: hidden;">
+          <div role="img" aria-label="Čekaonica stomatološke ordinacije Ajdanovac" style="aspect-ratio: 4 / 5; background-color: #2A2724; background-image: url('assets/cekaonica.jpg'); background-size: cover; background-position: 50% 50%; transition: transform 700ms cubic-bezier(0.2,0.7,0.2,1);" style-hover="transform: scale(1.03);"></div>
+        </div>
+        <div data-reveal="" style="min-width: 0; overflow: hidden;">
+          <div role="img" aria-label="Treća ordinacijska sala u ordinaciji Ajdanovac" style="aspect-ratio: 4 / 5; background-color: #2A2724; background-image: url('assets/ordinacija-3.jpg'); background-size: cover; background-position: 50% 50%; transition: transform 700ms cubic-bezier(0.2,0.7,0.2,1);" style-hover="transform: scale(1.03);"></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <section id="iskustva" aria-labelledby="iskustva-h" style="padding: clamp(30px, min(9vw, 12vh), 150px) 0; overflow: hidden;">
+    <div style="max-width: 1440px; margin: 0 auto; padding: 0 clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: end; justify-content: space-between; gap: 28px; margin-bottom: clamp(40px, 6vh, 64px);">
+      <div>
+        <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #24463A; margin-bottom: 26px;">07 — Iskustva</span>
+        <h2 id="iskustva-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(30px, 3.6vw, 52px); line-height: 1.12; margin: 0 0 18px; max-width: 18ch;">Reči naših pacijenata.</h2><p data-reveal="" style="font-size: 15px; line-height: 1.8; color: rgba(27,25,23,0.7); margin: 0; max-width: 42ch;">Recenzije sa Google profila ordinacije.</p>
+        
+      </div>
+    </div>
+
+    <div style="position: relative; width: 100%;">
+      <div style="display: flex; width: max-content; gap: clamp(16px, 2vw, 26px); padding: 4px clamp(20px, 4vw, 56px); animation: ajMarquee 70s linear infinite;" style-hover="animation-play-state: paused;">
+        <sc-for list="{{ reviewsLoop }}" as="rv" hint-placeholder-count="8">
+          <article style="width: clamp(280px, 30vw, 380px); flex: none; border: 1px solid rgba(27,25,23,0.14); background: #FBF9F5; padding: clamp(22px, 2.4vw, 30px); display: flex; flex-direction: column; gap: 16px;">
+            <div style="display: flex; align-items: center; justify-content: space-between; gap: 12px;">
+              <span style="font-size: 13px; letter-spacing: 0.16em; color: #24463A;">{{ rv.stars }}</span>
+              <span style="font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.06em; text-transform: uppercase; color: rgba(27,25,23,0.4);">Google</span>
+            </div>
+            <p style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(17px, 1.5vw, 21px); line-height: 1.5; color: #1B1917; margin: 0; text-wrap: pretty;">{{ rv.text }}</p>
+            <div style="margin-top: auto; padding-top: 14px; border-top: 1px solid rgba(27,25,23,0.12); display: grid; gap: 4px;">
+              <span style="font-size: 14px; color: #1B1917;">{{ rv.author }}</span>
+              <span style="font-family: ui-monospace, Menlo, monospace; font-size: 11px; color: rgba(27,25,23,0.45);">{{ rv.meta }}</span>
+            </div>
+          </article>
+        </sc-for>
+      </div>
+    </div>
+  </section>
+
+  <section aria-labelledby="hitno-h" style="background: #24463A; color: #F7F4EE;">
+    <div style="max-width: 1440px; margin: 0 auto; padding: clamp(44px, 7vh, 76px) clamp(20px, 4vw, 56px); display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 26px;">
+      <div>
+        <h2 id="hitno-h" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(24px, 3vw, 40px); line-height: 1.15; margin: 0 0 10px;">Imate hitan problem?</h2>
+        <p style="font-size: 14px; line-height: 1.7; color: rgba(247,244,238,0.7); margin: 0; max-width: 46ch;">Urgentna stanja rešavamo po pozivu, i van radnog vremena — vikendom i praznicima.</p>
+      </div>
+      <div style="display: flex; flex-wrap: wrap; gap: 14px; align-items: center;">
+        <a href="tel:+381641768609" style="font-family: Newsreader, Georgia, serif; font-size: clamp(24px, 3vw, 36px); color: #F7F4EE;">064 1768609</a>
+        <a href="tel:+381641768609" style="padding: 17px 30px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; color: #24463A; background: #F7F4EE; border-radius: 2px;">Pozovi ordinaciju</a>
+      </div>
+    </div>
+  </section>
+
+  <section id="kontakt" aria-labelledby="kontakt-h" style="max-width: 1440px; margin: 0 auto; padding: clamp(30px, min(9vw, 12vh), 150px) clamp(20px, 4vw, 56px);">
+    <span data-reveal="" style="display: block; font-size: 11px; letter-spacing: 0.24em; text-transform: uppercase; color: #24463A; margin-bottom: 26px;">08 — Kontakt</span>
+    <h2 id="kontakt-h" data-reveal="" style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(32px, 4.6vw, 66px); line-height: 1.06; letter-spacing: -0.015em; margin: 0 0 clamp(40px, 6vh, 70px); max-width: 24ch;">Jurija Gagarina 62,<br>Blok 63, Novi Beograd.</h2>
+
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: clamp(28px, 4vw, 64px); align-items: start;">
+      <div style="display: grid; gap: 0;">
+        <div data-reveal="" style="padding: 22px 0; border-top: 1px solid rgba(27,25,23,0.14);">
+          <span style="display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(27,25,23,0.5); margin-bottom: 10px;">Adresa</span>
+          <p style="margin: 0; font-size: 17px; line-height: 1.6;">Jurija Gagarina 62<br>Novi Beograd, 11070, Srbija</p>
+        </div>
+        <div data-reveal="" style="padding: 22px 0; border-top: 1px solid rgba(27,25,23,0.14);">
+          <span style="display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(27,25,23,0.5); margin-bottom: 10px;">Telefon i email</span>
+          <p style="margin: 0; font-size: 17px; line-height: 1.7;"><a href="tel:+381641768609" style="color: #1B1917;">064 1768609</a><br><a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stom.ord.ajdanovac@gmail.com" target="_blank" rel="noopener" style="color: #24463A;">stom.ord.ajdanovac@gmail.com</a></p>
+        </div>
+        <div data-reveal="" style="padding: 22px 0; border-top: 1px solid rgba(27,25,23,0.14);">
+          <span style="display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(27,25,23,0.5); margin-bottom: 12px;">Radno vreme</span>
+          <div style="display: grid; gap: 8px; max-width: 320px;">
+            <sc-for list="{{ hours }}" as="h" hint-placeholder-count="5">
+              <div style="display: flex; justify-content: space-between; gap: 16px; font-size: 15px; color: rgba(27,25,23,0.8);">
+                <span>{{ h.day }}</span>
+                <span style="font-family: ui-monospace, Menlo, monospace; font-size: 13px;">{{ h.time }}</span>
+              </div>
+            </sc-for>
+          </div>
+          <p style="margin: 14px 0 0; font-size: 13px; color: rgba(27,25,23,0.55);">Urgentna stanja: po pozivu, i van radnog vremena.</p>
+        </div>
+        <div data-reveal="" style="padding: 22px 0; border-top: 1px solid rgba(27,25,23,0.14); border-bottom: 1px solid rgba(27,25,23,0.14);">
+          <span style="display: block; font-size: 11px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(27,25,23,0.5); margin-bottom: 10px;">Javni prevoz</span>
+          <p style="margin: 0; font-size: 17px;">Blok 63 — 89, 95, E6</p>
+        </div>
+        <button data-reveal="" type="button" onClick="{{ openBooking }}" style="margin-top: 28px; justify-self: start; background: #24463A; color: #F7F4EE; border: 1px solid #24463A; padding: 19px 34px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px; transition: background 260ms ease, color 260ms ease;" style-hover="background: transparent; color: #24463A;">Zakaži pregled</button>
+      </div>
+
+      <div data-reveal="" style="min-width: 0;">
+        <div style="aspect-ratio: 1 / 1; width: 100%; border: 1px solid rgba(27,25,23,0.14); overflow: hidden; background: #E9E3D8;">
+          <iframe title="Lokacija ordinacije Ajdanovac na Google mapi" src="https://maps.google.com/maps?q=Jurija%20Gagarina%2062%2C%20Novi%20Beograd&amp;z=16&amp;output=embed" style="width: 100%; height: 100%; border: 0; filter: saturate(0.75) contrast(1.02);" loading="lazy" referrerPolicy="no-referrer-when-downgrade"></iframe>
+        </div>
+        <a href="https://www.google.com/maps/search/?api=1&amp;query=Jurija+Gagarina+62,+Novi+Beograd" target="_blank" rel="noopener" style="display: inline-block; margin-top: 16px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; border-bottom: 1px solid rgba(36,70,58,0.4); padding-bottom: 3px;">Uputstvo za dolazak</a>
+      </div>
+    </div>
+  </section>
+</main>
+
+<footer style="background: #1B1917; color: #F7F4EE;">
+  <div style="max-width: 1440px; margin: 0 auto; padding: clamp(30px, min(8vw, 10vh), 100px) clamp(20px, 4vw, 56px) 40px;">
+    <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: clamp(28px, 4vw, 56px); padding-bottom: 48px; border-bottom: 1px solid rgba(247,244,238,0.16);">
+      <div style="max-width: 34ch;">
+        <span style="display: block; font-family: Newsreader, Georgia, serif; font-size: 26px; margin-bottom: 6px;">Ajdanovac</span>
+        <span style="display: block; font-size: 9px; letter-spacing: 0.26em; text-transform: uppercase; color: rgba(247,244,238,0.5); margin-bottom: 20px;">Stomatološka ordinacija</span>
+        <button type="button" onClick="{{ openBooking }}" style="background: #F7F4EE; color: #1B1917; border: none; padding: 16px 28px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px;">Zakaži pregled</button>
+      </div>
+      <div>
+        <span style="display: block; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,244,238,0.45); margin-bottom: 18px;">Navigacija</span>
+        <nav style="display: grid; gap: 10px;">
+          <a href="#o-nama" style="font-size: 14px; color: rgba(247,244,238,0.8);">O nama</a>
+          <a href="#usluge" style="font-size: 14px; color: rgba(247,244,238,0.8);">Usluge</a>
+          <a href="#tim" style="font-size: 14px; color: rgba(247,244,238,0.8);">Tim</a>
+          <a href="#prostor" style="font-size: 14px; color: rgba(247,244,238,0.8);">Prostor</a>
+          <a href="#iskustva" style="font-size: 14px; color: rgba(247,244,238,0.8);">Iskustva</a>
+          <a href="#kontakt" style="font-size: 14px; color: rgba(247,244,238,0.8);">Kontakt</a>
+        </nav>
+      </div>
+      <div>
+        <span style="display: block; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,244,238,0.45); margin-bottom: 18px;">Kontakt</span>
+        <div style="display: grid; gap: 10px; font-size: 14px; color: rgba(247,244,238,0.8);">
+          <a href="tel:+381641768609" style="color: rgba(247,244,238,0.8);">064 1768609</a>
+          <a href="https://mail.google.com/mail/?view=cm&amp;fs=1&amp;to=stom.ord.ajdanovac@gmail.com" target="_blank" rel="noopener" style="color: rgba(247,244,238,0.8);">stom.ord.ajdanovac@gmail.com</a>
+          <span>Jurija Gagarina 62<br>Novi Beograd, 11070</span>
+          <span style="color: rgba(247,244,238,0.6);">Pon–Pet: 12:00–20:00</span>
+        </div>
+      </div>
+      <div>
+        <span style="display: block; font-size: 10px; letter-spacing: 0.2em; text-transform: uppercase; color: rgba(247,244,238,0.45); margin-bottom: 18px;">Društvene mreže</span>
+        <div style="display: grid; gap: 10px; font-size: 14px;">
+          <a href="https://www.instagram.com/stom.ord.ajdanovac/" target="_blank" rel="noopener" style="color: rgba(247,244,238,0.8);">Instagram — @stom.ord.ajdanovac</a>
+          <a href="https://www.facebook.com/" target="_blank" rel="noopener" style="color: rgba(247,244,238,0.8);">Facebook — Ordinacija Ajdanovac</a>
+        </div>
+      </div>
+    </div>
+    <div style="display: flex; flex-wrap: wrap; justify-content: space-between; gap: 16px; padding-top: 26px;">
+      <span style="font-size: 12px; color: rgba(247,244,238,0.4);">© 2026 Stomatološka ordinacija Ajdanovac</span>
+      <div style="display: flex; flex-wrap: wrap; gap: 22px;">
+        <a href="#kontakt" style="font-size: 12px; color: rgba(247,244,238,0.5);">Politika privatnosti</a>
+        <a href="#kontakt" style="font-size: 12px; color: rgba(247,244,238,0.5);">Uslovi korišćenja</a>
+      </div>
+    </div>
+  </div>
+</footer>
+
+<div style="{{ stickyBarStyle }}">
+  <a href="tel:+381641768609" style="flex: 1; text-align: center; padding: 17px 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; color: #F7F4EE; border: 1px solid rgba(247,244,238,0.35); border-radius: 2px;">Pozovi</a>
+  <button type="button" onClick="{{ openBooking }}" style="flex: 1.4; padding: 17px 10px; font-size: 12px; letter-spacing: 0.14em; text-transform: uppercase; background: #F7F4EE; color: #1B1917; border: none; border-radius: 2px; cursor: pointer;">Zakaži pregled</button>
+</div>
+
+<div style="{{ modalWrapStyle }}" onClick="{{ closeBooking }}">
+  <div role="dialog" aria-modal="true" aria-label="Zakazivanje pregleda" onClick="{{ stop }}" style="{{ modalStyle }}">
+    <button type="button" aria-label="Zatvori" onClick="{{ closeBooking }}" style="position: absolute; top: 16px; right: 18px; background: none; border: none; font-size: 26px; line-height: 1; color: rgba(27,25,23,0.5); cursor: pointer;">×</button>
+
+    <sc-if value="{{ sent }}" hint-placeholder-val="{{ false }}">
+      <div style="padding: clamp(48px, 8vw, 88px) clamp(24px, 4vw, 56px); text-align: center;">
+        <span style="display: inline-block; font-family: Newsreader, Georgia, serif; font-size: 46px; color: #24463A; margin-bottom: 18px;">✓</span>
+        <h2 style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(26px, 3vw, 38px); line-height: 1.2; margin: 0 0 16px;">Hvala! Vaš zahtev za zakazivanje je uspešno poslat.</h2>
+        <p style="font-size: 15px; line-height: 1.8; color: rgba(27,25,23,0.7); margin: 0 auto 30px; max-width: 42ch;">Ordinacija će Vas kontaktirati radi potvrde termina. Za hitne slučajeve pozovite 064 1768609.</p>
+        <button type="button" onClick="{{ closeBooking }}" style="background: #24463A; color: #F7F4EE; border: none; padding: 17px 32px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: pointer; border-radius: 2px;">Zatvori</button>
+      </div>
+    </sc-if>
+
+    <sc-if value="{{ notSent }}" hint-placeholder-val="{{ true }}">
+      <form onSubmit="{{ submit }}" noValidate="{{ true }}" style="padding: clamp(30px, 4vw, 48px);">
+        <span style="display: block; font-size: 11px; letter-spacing: 0.22em; text-transform: uppercase; color: #24463A; margin-bottom: 14px;">Zahtev za termin</span>
+        <h2 style="font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(26px, 3.2vw, 40px); line-height: 1.1; margin: 0 0 10px;">Zakaži pregled</h2>
+        <p style="font-size: 14px; line-height: 1.7; color: rgba(27,25,23,0.62); margin: 0 0 28px; max-width: 48ch;">Popunite formu i poslaćemo zahtev ordinaciji. Termin nije automatski potvrđen — zvaćemo vas radi potvrde.</p>
+
+        <div style="display: grid; gap: 10px; margin-bottom: 26px;">
+          <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Vrsta termina</span>
+          <div style="display: flex; flex-wrap: wrap; gap: 8px;">
+            <sc-for list="{{ visitTypes }}" as="v" hint-placeholder-count="5">
+              <button type="button" onClick="{{ v.onClick }}" style="{{ v.style }}">{{ v.label }}</button>
+            </sc-for>
+          </div>
+        </div>
+
+        <div style="display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 18px;">
+          <label style="display: grid; gap: 8px;">
+            <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Ime i prezime *</span>
+            <input type="text" name="name" value="{{ form.name }}" onChange="{{ onField }}" autoComplete="name" style="{{ inputStyles.name }}">
+            <span style="{{ errStyles.name }}">{{ errors.name }}</span>
+          </label>
+          <label style="display: grid; gap: 8px;">
+            <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Telefon *</span>
+            <input type="tel" name="phone" value="{{ form.phone }}" onChange="{{ onField }}" autoComplete="tel" style="{{ inputStyles.phone }}">
+            <span style="{{ errStyles.phone }}">{{ errors.phone }}</span>
+          </label>
+          <label style="display: grid; gap: 8px;">
+            <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Email *</span>
+            <input type="email" name="email" value="{{ form.email }}" onChange="{{ onField }}" autoComplete="email" style="{{ inputStyles.email }}">
+            <span style="{{ errStyles.email }}">{{ errors.email }}</span>
+          </label>
+          <label style="display: grid; gap: 8px;">
+            <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Željena usluga</span>
+            <select name="service" value="{{ form.service }}" onChange="{{ onField }}" style="{{ inputStyles.service }}">
+              <sc-for list="{{ serviceNames }}" as="n" hint-placeholder-count="11">
+                <option value="{{ n }}">{{ n }}</option>
+              </sc-for>
+            </select>
+          </label>
+          <label style="display: grid; gap: 8px;">
+            <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Željeni datum *</span>
+            <input type="date" name="date" value="{{ form.date }}" onChange="{{ onField }}" style="{{ inputStyles.date }}">
+            <span style="{{ errStyles.date }}">{{ errors.date }}</span>
+          </label>
+          <label style="display: grid; gap: 8px;">
+            <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Željeno vreme *</span>
+            <select name="time" value="{{ form.time }}" onChange="{{ onField }}" style="{{ inputStyles.time }}">
+              <sc-for list="{{ timeSlots }}" as="t" hint-placeholder-count="8">
+                <option value="{{ t }}">{{ t }}</option>
+              </sc-for>
+            </select>
+            <span style="{{ errStyles.time }}">{{ errors.time }}</span>
+          </label>
+        </div>
+
+        <label style="display: grid; gap: 8px; margin-top: 18px;">
+          <span style="font-size: 11px; letter-spacing: 0.16em; text-transform: uppercase; color: rgba(27,25,23,0.5);">Napomena</span>
+          <textarea name="note" value="{{ form.note }}" onChange="{{ onField }}" rows="3" placeholder="Kratak opis problema ili pitanje" style="width: 100%; padding: 14px; border: 1px solid rgba(27,25,23,0.2); background: #FFFDF9; font-size: 15px; border-radius: 2px; resize: vertical;"></textarea>
+        </label>
+
+        <label style="display: flex; gap: 12px; align-items: flex-start; margin: 22px 0 6px; cursor: pointer;">
+          <input type="checkbox" name="consent" checked="{{ form.consent }}" onChange="{{ onField }}" style="width: 18px; height: 18px; margin-top: 2px; accent-color: #24463A;">
+          <span style="font-size: 13px; line-height: 1.65; color: rgba(27,25,23,0.7);">Saglasan/na sam da ordinacija koristi moje podatke isključivo radi kontakta i potvrde termina, u skladu sa politikom privatnosti.</span>
+        </label>
+        <span style="{{ errStyles.consent }}">{{ errors.consent }}</span>
+
+        <div style="display: flex; flex-wrap: wrap; align-items: center; gap: 16px; margin-top: 26px;">
+          <button type="submit" disabled="{{ sending }}" style="{{ submitStyle }}">{{ submitLabel }}</button>
+          <a href="tel:+381641768609" style="font-size: 13px; color: rgba(27,25,23,0.6);">ili pozovite 064 1768609</a>
+        </div>
+      </form>
+    </sc-if>
+  </div>
+</div>
+
+</div>
+
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;googlePlaceId&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Google recenzije&quot;},&quot;googleApiKey&quot;:{&quot;editor&quot;:&quot;text&quot;,&quot;default&quot;:&quot;&quot;,&quot;tsType&quot;:&quot;string&quot;,&quot;section&quot;:&quot;Google recenzije&quot;}}">
+class Component extends DCLogic {
+  state = {
+    scrolled: false, menuOpen: false, booking: false, sending: false, sent: false,
+    active: 0, ba: 50, baDrag: false, baExtra: [50, 50, 50], baDragIdx: null, gState: 'unconfigured', gList: [], gRatingVal: null, gCountVal: null, gError: '', w: typeof window !== 'undefined' ? window.innerWidth : 1440,
+    form: { name: '', phone: '', email: '', service: 'Prvi pregled i konsultacije', date: '', time: '', note: '', consent: false, visit: 'Prvi pregled' },
+    errors: {}
+  };
+
+  SERVICES = [
+    ['Konzervativno lečenje zuba', '', 'Lečenje i sanacija zuba savremenim materijalima, uz maksimalan komfor tokom rada.'],
+    ['Dečija i preventivna stomatologija', '', 'Pažljiv pristup najmlađim pacijentima i redovna preventiva koja sprečava veće intervencije.'],
+    ['Parodontalna terapija sa hirurgijom', 'specijalnost', 'Lečenje desni i potpornog aparata zuba, uključujući hirurške procedure. Oblast specijalizacije dr Jevtić.'],
+    ['Oralna hirurgija', '', 'Hirurške intervencije u usnoj duplji, planirane i objašnjene pre svakog koraka.'],
+    ['Ortodoncija kod dece i odraslih', '', 'Ispravljanje položaja zuba, u dečijem uzrastu i kod odraslih pacijenata.'],
+    ['Protetika', 'fiksne i pokretne', 'Pokretne i fiksne nadoknade izgubljenih zuba, prilagođene funkciji i izgledu.'],
+    ['Estetska stomatologija', '', 'Rešenja usmerena na prirodan izgled osmeha, u dogovoru sa pacijentom.'],
+    ['Izbeljivanje zuba', '', 'Posvetljivanje boje zuba nakon pregleda i procene stanja zuba i desni.'],
+    ['Implantologija', '', 'Nadoknada izgubljenih zuba implantima, uz planiranje pre intervencije.'],
+    ['Ortopedija vilice', '', 'Terapija odnosa vilica, najčešće u periodu rasta i razvoja.']
+  ];
+
+  PHOTOS = {
+    0: 'assets/konzervativno lecenje zuba.jpg',
+    1: 'assets/decija stomatologija.jpg',
+    2: 'assets/parodontalna terapija sa hirurgijom.jpg',
+    3: 'assets/oralna hirurgija.jpg',
+    4: 'assets/ortodoncija kod dece.jpg',
+    5: 'assets/protetika.jpg',
+    6: 'assets/estetska stomatologija.jpg',
+    7: 'assets/izbeljivanje zuba.jpg',
+    8: 'assets/implantologija.jpg',
+    9: 'assets/ortopedija vilice.jpg'
+  };
+
+  REASONS = [
+    ['01', 'Sve na jednom mestu', 'Kompletna stomatološka usluga — od preventive do hirurgije, protetike i implantologije, bez upućivanja na druge adrese.'],
+    ['02', 'Savremeni materijali i tehnologije', 'Radimo materijalima i tehnikama koje danas daju najbolji i najtrajniji rezultat.'],
+    ['03', 'Bezbolan i komforan rad', 'Tempo prilagođavamo pacijentu. Cilj je intervencija bez bola i bez stresa.'],
+    ['04', 'Rešenje predlažemo, ne namećemo', 'Za svako stanje predlažemo najbolje rešenje u datom trenutku i objašnjavamo zašto.'],
+    ['05', 'Pregled svakog radnog dana', 'Provera i pregled zuba i desni dostupni su svakim radnim danom.'],
+    ['06', 'Dostupnost za hitne slučajeve', 'U slučaju urgentnih intervencija dostupni smo vikendom i praznicima.'],
+    ['07', 'Prvi pregled je besplatan', 'Prvi pregled i konsultacije ne plaćate — dolazite bez obaveze.']
+  ];
+
+  BA_EXTRA = [{ before: 'assets/pre-2.jpg', after: 'assets/posle-2.jpg', afterPos: '40%' }, { before: 'assets/pre-3.jpg', after: 'assets/posle-3.jpg' }, { before: 'assets/pre-4.jpg', after: 'assets/posle-4.jpg', afterPos: '62%' }];
+
+  REVIEWS = [
+    ['Stefan', 'Local Guide · 9 recenzija · 10 fotografija · pre 3 meseca', 'Prijatna atmosfera, najbolji stomatolozi na Novom Beogradu! Sve preporuke'],
+    ['Dejan Vidak Popović', 'Local Guide · 22 recenzije · pre 4 meseca', 'Uvek dostupni za termine i kompletna stomatološka rešenja, a rade i u večernjim časovima. Nedavno su se preselili u novu, veću i bolje opremljenu ordinaciju.'],
+    ['Dubravka Jovišević', 'Local Guide · 20 recenzija · pre 3 meseca', 'Godinama idem kod njih, najbolji doktori u Beogradu, nema problema koji se ne može rešiti i istinski im je stalo do vašeg zdravlja!!!!'],
+    ['Jovana Popović', '12 recenzija · pre 4 meseca', 'Najbolji za vađenje osmica, a prednost je i to što rade do pozno u veče.'],
+    ['Gorica Vreljaković', '3 recenzije · pre 6 meseci', 'Stručno i profesionalno, svaka čast!'],
+    ['Jovica Jovičić', 'Local Guide · 222 recenzije · 306 fotografija · pre 3 meseca', 'Odlična usluga.'],
+    ['Igor Janković', 'Local Guide · 678 recenzija · 751 fotografija', 'Odlična stomatološka ordinacija.'],
+    ['Saša Ivanović', '2 recenzije · pre godinu dana', 'Oni su najbolji…']
+  ];
+
+  HOURS = [['Ponedeljak', '12:00–20:00'], ['Utorak', '12:00–20:00'], ['Sreda', '12:00–20:00'], ['Četvrtak', '12:00–20:00'], ['Petak', '12:00–20:00']];
+
+  componentDidMount() {
+    this._onScroll = () => {
+      const s = window.scrollY > 40;
+      if (s !== this.state.scrolled) this.setState({ scrolled: s });
+    };
+    this._onResize = () => this.setState({ w: window.innerWidth });
+    window.addEventListener('scroll', this._onScroll, { passive: true });
+    window.addEventListener('resize', this._onResize);
+    this._onScroll();
+    this._preload = Object.values(this.PHOTOS).map(src => { const i = new Image(); i.decoding = 'async'; i.src = src; return i; });
+    const els = Array.from(document.querySelectorAll('[data-reveal]'));
+    if ('IntersectionObserver' in window) {
+      els.forEach(el => {
+        el.style.opacity = '0';
+        el.style.transform = 'translateY(22px)';
+        el.style.transition = 'opacity 900ms cubic-bezier(0.2,0.7,0.2,1), transform 900ms cubic-bezier(0.2,0.7,0.2,1)';
+      });
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach((e, i) => {
+          if (e.isIntersecting) {
+            const el = e.target;
+            setTimeout(() => { el.style.opacity = '1'; el.style.transform = 'none'; }, i * 70);
+            io.unobserve(el);
+          }
+        });
+      }, { rootMargin: '0px 0px -8% 0px', threshold: 0.08 });
+      els.forEach(el => io.observe(el));
+      this._io = io;
+    }
+  }
+
+  componentWillUnmount() {
+    window.removeEventListener('scroll', this._onScroll);
+    window.removeEventListener('resize', this._onResize);
+    if (this._io) this._io.disconnect();
+  }
+
+  async loadGoogleReviews() {
+    const key = (this.props.googleApiKey || '').trim();
+    const placeId = (this.props.googlePlaceId || '').trim();
+    if (!key || !placeId) { this.setState({ gState: 'unconfigured' }); return; }
+    this.setState({ gState: 'loading' });
+    try {
+      const url = 'https://places.googleapis.com/v1/places/' + encodeURIComponent(placeId) +
+        '?languageCode=sr&fields=rating,userRatingCount,reviews&key=' + encodeURIComponent(key);
+      const res = await fetch(url);
+      if (!res.ok) throw new Error('HTTP ' + res.status);
+      const data = await res.json();
+      const reviews = (data.reviews || []).map(r => ({
+        author: (r.authorAttribution && r.authorAttribution.displayName) || 'Google korisnik',
+        photo: (r.authorAttribution && r.authorAttribution.photoUri) || '',
+        rating: r.rating || 0,
+        when: (r.relativePublishTimeDescription || ''),
+        text: (r.originalText && r.originalText.text) || (r.text && r.text.text) || ''
+      })).filter(r => r.text);
+      this.setState({ gState: reviews.length ? 'ready' : 'empty', gRatingVal: data.rating, gCountVal: data.userRatingCount, gList: reviews });
+    } catch (e) {
+      this.setState({ gState: 'error', gError: String(e.message || e) });
+    }
+  }
+
+  setField = (e) => {
+    const t = e.target, n = t.name;
+    const v = t.type === 'checkbox' ? t.checked : t.value;
+    this.setState(s => ({ form: { ...s.form, [n]: v }, errors: { ...s.errors, [n]: undefined } }));
+  };
+
+  validate(f) {
+    const e = {};
+    if (!f.name.trim() || f.name.trim().length < 3) e.name = 'Unesite ime i prezime.';
+    if (!/^[0-9 +\/()-]{6,}$/.test(f.phone.trim())) e.phone = 'Unesite ispravan broj telefona.';
+    if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email.trim())) e.email = 'Unesite ispravnu email adresu.';
+    if (!f.date) e.date = 'Izaberite datum.';
+    if (!f.time) e.time = 'Izaberite vreme.';
+    if (!f.consent) e.consent = 'Potrebna je saglasnost sa politikom privatnosti.';
+    return e;
+  }
+
+  submit = (ev) => {
+    ev.preventDefault();
+    const f = this.state.form;
+    const errors = this.validate(f);
+    if (Object.keys(errors).length) { this.setState({ errors }); return; }
+    this.setState({ sending: true });
+    const body = [
+      'Nova prijava za termin', '',
+      'Ime: ' + f.name,
+      'Telefon: ' + f.phone,
+      'Email: ' + f.email,
+      'Vrsta termina: ' + f.visit,
+      'Usluga: ' + f.service,
+      'Datum: ' + f.date,
+      'Vreme: ' + f.time,
+      'Napomena: ' + (f.note || '—'), '',
+      'Poslato sa sajta ordinacije.'
+    ].join('\n');
+    const href = 'https://mail.google.com/mail/?view=cm&fs=1&to=stom.ord.ajdanovac@gmail.com&su=' + encodeURIComponent('Nova prijava za termin — ' + f.name) + '&body=' + encodeURIComponent(body);
+    setTimeout(() => {
+      try { window.open(href, '_blank'); } catch (err) { /* noop */ }
+      this.setState({ sending: false, sent: true });
+    }, 700);
+  };
+
+  setExtra(i, val, dragging) {
+    this.setState(s => {
+      const arr = (s.baExtra || [50, 50, 50]).slice();
+      arr[i] = val;
+      return { baExtra: arr, baDragIdx: dragging ? i : s.baDragIdx };
+    });
+  }
+
+  baFrom(e) {
+    const r = e.currentTarget.getBoundingClientRect();
+    return Math.max(0, Math.min(100, ((e.clientX - r.left) / r.width) * 100));
+  }
+
+  renderVals() {
+    const st = this.state, dark = !st.scrolled, mobile = st.w < 900, narrow = st.w < 1080;
+    const err = (k) => 'font-size: 12px; color: #A03A2A; display: ' + (st.errors[k] ? 'block' : 'none') + ';';
+    const input = (k) => 'width: 100%; padding: 14px; border: 1px solid ' + (st.errors[k] ? '#A03A2A' : 'rgba(27,25,23,0.2)') + '; background: #FFFDF9; font-size: 15px; border-radius: 2px; color: #1B1917;';
+
+    return {
+      headerStyle: 'position: fixed; top: 0; left: 0; right: 0; z-index: 60; height: ' + (st.scrolled ? '68px' : '86px') +
+        '; color: ' + (st.scrolled ? '#1B1917' : '#1B1917') +
+        '; background: ' + (st.scrolled ? 'rgba(247,244,238,0.86)' : 'transparent') +
+        '; backdrop-filter: ' + (st.scrolled ? 'blur(14px) saturate(1.2)' : 'none') +
+        '; border-bottom: 1px solid ' + (st.scrolled ? 'rgba(27,25,23,0.1)' : 'transparent') +
+        '; transition: height 400ms cubic-bezier(0.2,0.7,0.2,1), background 400ms ease, border-color 400ms ease;',
+      navStyle: 'display: ' + (mobile ? 'none' : 'flex') + '; gap: clamp(16px, 2vw, 30px); align-items: center;',
+      phoneDisplay: narrow ? 'none' : 'inline',
+      nowrap: st.w < 1024 ? 'normal' : 'nowrap',
+      burgerDisplay: mobile ? 'flex' : 'none',
+      ctaHoverColor: '#24463A',
+      mobileMenuStyle: 'position: fixed; inset: 0; z-index: 80; background: #1B1917; display: ' + (st.menuOpen ? 'block' : 'none') + '; animation: ajFade 300ms ease;',
+      toggleMenu: () => this.setState(s => ({ menuOpen: !s.menuOpen })),
+      closeMenu: () => this.setState({ menuOpen: false }),
+      openBooking: () => this.setState({ booking: true, sent: false }),
+      openBookingFromMenu: () => this.setState({ booking: true, sent: false, menuOpen: false }),
+      closeBooking: () => this.setState({ booking: false }),
+      stop: (e) => e.stopPropagation(),
+
+      reasons: this.REASONS.map(r => ({ num: r[0], title: r[1], body: r[2] })),
+      hours: this.HOURS.map(h => ({ day: h[0], time: h[1] })),
+      reviewsLoop: this.REVIEWS.concat(this.REVIEWS).map(r => ({ author: r[0], meta: r[1], text: r[2], stars: '★★★★★' })),
+      reviewSlots: [1, 2, 3],
+      gLoading: st.gState === 'loading',
+      gHasReviews: st.gState === 'ready',
+      gRating: st.gRatingVal ? Number(st.gRatingVal).toFixed(1).replace('.', ',') : '—',
+      gCountLabel: st.gCountVal ? st.gCountVal + ' recenzija na Google-u' : 'GOOGLE REVIEWS',
+      gCountStyle: 'font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: #24463A; border: 1px solid rgba(36,70,58,0.35); padding: 5px 8px;',
+      gReviews: (st.gList || []).slice(0, 4).map(r => ({
+        author: r.author,
+        meta: (r.rating ? '★'.repeat(Math.round(r.rating)) : '') + (r.when ? '  ·  ' + r.when : ''),
+        text: r.text,
+        avatarStyle: 'width: 34px; height: 34px; border-radius: 50%; background: #E9E3D8' + (r.photo ? " url('" + r.photo + "') center/cover no-repeat" : '') + ';'
+      })),
+      gNote: st.gState === 'error'
+        ? 'Recenzije trenutno nije moguće preuzeti (' + (st.gError || 'greška') + '). Prikaz će se osvežiti automatski.'
+        : st.gState === 'unconfigured'
+          ? 'Za prikaz živih Google recenzija unesite Google API ključ i Place ID ordinacije u Tweaks panelu.'
+          : st.gState === 'empty' ? 'Na Google profilu trenutno nema tekstualnih recenzija.' : '',
+      gNoteStyle: 'font-family: ui-monospace, Menlo, monospace; font-size: 11px; line-height: 1.7; color: rgba(27,25,23,0.5); margin: 20px 0 0; display: ' + (st.gState === 'ready' || st.gState === 'loading' ? 'none' : 'block') + ';',
+
+      servicesGrid: narrow ? '1fr' : '1.35fr 0.65fr',
+      services: this.SERVICES.map((s, i) => {
+        const on = st.active === i;
+        return {
+          num: String(i + 1).padStart(2, '0'),
+          name: s[0], tag: s[1], desc: s[2],
+          onEnter: () => { if (!('ontouchstart' in window)) this.setState({ active: i }); },
+          onClick: () => this.setState({ active: i }),
+          rowStyle: 'padding: clamp(18px, 2.4vh, 26px) 0; border-top: 1px solid rgba(27,25,23,0.14); cursor: pointer; transition: padding-left 400ms cubic-bezier(0.2,0.7,0.2,1); padding-left: ' + (on ? '14px' : '0') + ';' + (i === this.SERVICES.length - 1 ? ' border-bottom: 1px solid rgba(27,25,23,0.14);' : ''),
+          titleStyle: 'font-family: Newsreader, Georgia, serif; font-weight: 300; font-size: clamp(21px, 2.5vw, 34px); line-height: 1.14; margin: 0; transition: color 300ms ease; color: ' + (on ? '#24463A' : '#1B1917') + ';',
+          tagStyle: 'font-family: ui-monospace, Menlo, monospace; font-size: 10px; letter-spacing: 0.08em; text-transform: uppercase; color: rgba(27,25,23,0.45); display: ' + (s[1] ? 'inline' : 'none') + ';',
+          bodyStyle: 'overflow: hidden; font-size: 14px; line-height: 1.8; color: rgba(27,25,23,0.68); max-width: 52ch; transition: max-height 500ms cubic-bezier(0.2,0.7,0.2,1), opacity 400ms ease, margin-top 400ms ease; max-height: ' + (on && narrow ? '160px' : '0px') + '; opacity: ' + (on && narrow ? '1' : '0') + '; margin-top: ' + (on && narrow ? '12px' : '0') + '; padding-left: 38px;'
+        };
+      }),
+      servicePanelStyle: 'display: ' + (narrow ? 'none' : 'block') + '; position: sticky; top: 120px;',
+      activeServiceName: this.SERVICES[st.active][0],
+      activeServiceDesc: this.SERVICES[st.active][2],
+      hasActivePhoto: !!this.PHOTOS[st.active],
+      noActivePhoto: !this.PHOTOS[st.active],
+      activePhotoStyle: 'aspect-ratio: 3 / 4; width: 100%; background-image: url("' + (this.PHOTOS[st.active] || '') + '"); background-size: cover; background-position: 50% 28%; filter: saturate(0.92);',
+      activeServicePhotoAlt: this.SERVICES[st.active][0] + ' — Stomatološka ordinacija Ajdanovac, Novi Beograd',
+
+      baClipStyle: 'position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 ' + (100 - st.ba) + '% 0 0);',
+      baHandleStyle: 'position: absolute; top: 0; bottom: 0; left: ' + st.ba + '%; width: 2px; background: #F7F4EE; display: flex; align-items: center; justify-content: center; transform: translateX(-1px); pointer-events: none;',
+      extraSliders: [0, 1, 2].map(i => {
+        const v = (st.baExtra || [50, 50, 50])[i];
+        const pair = this.BA_EXTRA[i] || {};
+        const base = 'position: absolute; inset: 0; display: flex; align-items: flex-end; padding: 14px; background-size: cover; background-position: 50% 50%; ';
+        return {
+          num: String(i + 2),
+          afterLabel: pair.after ? 'POSLE' : 'FOTO — POSLE ' + (i + 2),
+          beforeLabel: pair.before ? 'PRE' : 'FOTO — PRE ' + (i + 2),
+          afterStyle: base + 'justify-content: flex-end; background-color: #DCD3C4; ' + (pair.after ? "background-image: url('" + pair.after + "'); background-position: 50% " + (pair.afterPos || '50%') + ';' : 'background-image: repeating-linear-gradient(135deg, rgba(27,25,23,0.06) 0 1px, transparent 1px 9px);'),
+          beforeStyle: base + 'background-color: #C9BFB0; ' + (pair.before ? "background-image: url('" + pair.before + "');" : 'background-image: repeating-linear-gradient(45deg, rgba(27,25,23,0.07) 0 1px, transparent 1px 9px);'),
+          clipStyle: 'position: absolute; inset: 0; overflow: hidden; clip-path: inset(0 ' + (100 - v) + '% 0 0);',
+          handleStyle: 'position: absolute; top: 0; bottom: 0; left: ' + v + '%; width: 2px; background: #F7F4EE; display: flex; align-items: center; justify-content: center; transform: translateX(-1px); pointer-events: none;',
+          down: (e) => { e.currentTarget.setPointerCapture && e.currentTarget.setPointerCapture(e.pointerId); this.setExtra(i, this.baFrom(e), true); },
+          move: (e) => { if (this.state.baDragIdx === i) this.setExtra(i, this.baFrom(e), true); },
+          up: () => this.setState({ baDragIdx: null })
+        };
+      }),
+      baDown: (e) => { e.currentTarget.setPointerCapture && e.currentTarget.setPointerCapture(e.pointerId); this.setState({ baDrag: true, ba: this.baFrom(e) }); },
+      baMove: (e) => { if (this.state.baDrag) this.setState({ ba: this.baFrom(e) }); },
+      baUp: () => this.setState({ baDrag: false }),
+
+      stickyBarStyle: 'position: fixed; bottom: 0; left: 0; right: 0; z-index: 55; display: ' + (mobile && !st.booking && !st.menuOpen ? 'flex' : 'none') + '; gap: 10px; padding: 12px 14px calc(12px + env(safe-area-inset-bottom)); background: rgba(27,25,23,0.94); backdrop-filter: blur(12px);',
+
+      modalWrapStyle: 'position: fixed; inset: 0; z-index: 90; display: ' + (st.booking ? 'flex' : 'none') + '; align-items: flex-start; justify-content: center; padding: clamp(12px, 4vh, 56px) clamp(10px, 3vw, 28px); background: rgba(27,25,23,0.55); backdrop-filter: blur(6px); overflow-y: auto; animation: ajFade 260ms ease;',
+      modalStyle: 'position: relative; width: 100%; max-width: 720px; background: #F7F4EE; border-radius: 3px; box-shadow: 0 40px 120px rgba(27,25,23,0.4); animation: ajFade 320ms ease;',
+
+      sent: st.sent, notSent: !st.sent, sending: st.sending,
+      submitLabel: st.sending ? 'Slanje…' : 'Pošalji zahtev',
+      submitStyle: 'background: ' + (st.sending ? 'rgba(36,70,58,0.55)' : '#24463A') + '; color: #F7F4EE; border: none; padding: 19px 34px; font-size: 12px; letter-spacing: 0.16em; text-transform: uppercase; cursor: ' + (st.sending ? 'wait' : 'pointer') + '; border-radius: 2px;',
+      form: st.form,
+      errors: { name: st.errors.name || '', phone: st.errors.phone || '', email: st.errors.email || '', date: st.errors.date || '', time: st.errors.time || '', consent: st.errors.consent || '' },
+      onField: this.setField,
+      submit: this.submit,
+      inputStyles: { name: input('name'), phone: input('phone'), email: input('email'), service: input('service'), date: input('date'), time: input('time') },
+      errStyles: { name: err('name'), phone: err('phone'), email: err('email'), date: err('date'), time: err('time'), consent: err('consent') },
+      serviceNames: ['Prvi pregled i konsultacije'].concat(this.SERVICES.map(s => s[0])),
+      timeSlots: ['', '12:00', '13:00', '14:00', '15:00', '16:00', '17:00', '18:00', '19:00'],
+      visitTypes: ['Prvi pregled', 'Kontrola', 'Hitno stanje', 'Konsultacije', 'Ostalo'].map(v => ({
+        label: v,
+        onClick: () => this.setState(s => ({ form: { ...s.form, visit: v } })),
+        style: 'padding: 11px 16px; font-size: 12px; letter-spacing: 0.08em; border-radius: 2px; cursor: pointer; transition: all 240ms ease; border: 1px solid ' + (st.form.visit === v ? '#24463A' : 'rgba(27,25,23,0.2)') + '; background: ' + (st.form.visit === v ? '#24463A' : 'transparent') + '; color: ' + (st.form.visit === v ? '#F7F4EE' : '#1B1917') + ';'
+      }))
+    };
+  }
+}
+</script>
+</body>
+</html>
